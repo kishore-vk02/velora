@@ -1,0 +1,54 @@
+[
+  {
+    "vehicleId": "veh_metro_yellow_101",
+    "vehicleNumber": "DL-METRO-Y101",
+    "routeId": "route_yellow_line",
+    "routeName": "Metro Yellow Line",
+    "mode": "metro",
+    "color": "#EAB308",
+    "currentLat": 28.6328,
+    "currentLng": 77.2197,
+    "speedKmH": 50,
+    "nextStop": "Patel Chowk",
+    "lastUpdated": "2026-07-26T13:37:00.000Z"
+  },
+  {
+    "vehicleId": "veh_metro_blue_204",
+    "vehicleNumber": "DL-METRO-B204",
+    "routeId": "route_blue_line",
+    "routeName": "Metro Blue Line",
+    "mode": "metro",
+    "color": "#2563EB",
+    "currentLat": 28.6441,
+    "currentLng": 77.1887,
+    "speedKmH": 54,
+    "nextStop": "Rajiv Chowk (Connaught Place)",
+    "lastUpdated": "2026-07-26T13:37:00.000Z"
+  },
+  {
+    "vehicleId": "veh_dtc_bus_534",
+    "vehicleNumber": "DL-1PC-5341",
+    "routeId": "route_dtc_534",
+    "routeName": "DTC Bus 534",
+    "mode": "bus",
+    "color": "#10B981",
+    "currentLat": 28.5487,
+    "currentLng": 77.2514,
+    "speedKmH": 28,
+    "nextStop": "Kalkaji Mandir",
+    "lastUpdated": "2026-07-26T13:37:00.000Z"
+  },
+  {
+    "vehicleId": "veh_dtc_bus_419",
+    "vehicleNumber": "DL-1PC-4198",
+    "routeId": "route_dtc_419",
+    "routeName": "DTC Bus 419",
+    "mode": "bus",
+    "color": "#06B6D4",
+    "currentLat": 28.6406,
+    "currentLng": 77.2403,
+    "speedKmH": 30,
+    "nextStop": "Supreme Court / Pragati Maidan",
+    "lastUpdated": "2026-07-26T13:37:00.000Z"
+  }
+]
