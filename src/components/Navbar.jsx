@@ -1,12 +1,20 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useAuth } from "../context/AuthContext";
 import { AuthModal } from "./Auth/AuthModal";
-import { Map, Navigation, Route, LogIn, LogOut, User, Sparkles, Radio, Compass, Ticket } from "lucide-react";
+import { Map, Navigation, Route, LogIn, LogOut, User, Sparkles, Radio, Compass, Ticket, Shield, Cpu, Activity } from "lucide-react";
 
 export const Navbar = ({ activeTab, setActiveTab }) => {
   const { currentUser, userProfile, logout } = useAuth();
   const [isAuthOpen, setIsAuthOpen] = useState(false);
   const [authMode, setAuthMode] = useState("login");
+  const [currentTime, setCurrentTime] = useState(new Date().toLocaleTimeString());
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentTime(new Date().toLocaleTimeString());
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
 
   const openLogin = () => {
     setAuthMode("login");
@@ -20,72 +28,88 @@ export const Navbar = ({ activeTab, setActiveTab }) => {
 
   return (
     <>
-      <header className="main-navbar">
-        <div className="nav-brand" onClick={() => setActiveTab("dashboard")}>
-          <div className="brand-logo">
-            <span className="logo-emoji">🚍</span>
-            <span className="logo-pulse"></span>
+      {/* Top Cybernetic Status Ticker Bar */}
+      <div className="top-status-ticker">
+        <div className="ticker-left">
+          <div className="live-badge">
+            <span className="dot"></span> REALTIME GPS SYSTEM ACTIVE
           </div>
-          <div className="brand-text">
-            <h1>ONE DELHI</h1>
-            <span className="brand-tagline">Integrated Transit Portal</span>
+          <span>• DELHI METRO & DTC BUS TELEMETRY FEED</span>
+        </div>
+        <div className="ticker-right">
+          <span><Activity size={12} style={{ display: 'inline', marginRight: '4px' }} /> LATENCY: 12ms</span>
+          <span>IST TIME: {currentTime}</span>
+        </div>
+      </div>
+
+      {/* Main Cyber Navbar */}
+      <header className="cyber-navbar">
+        <div className="brand-wrapper" onClick={() => setActiveTab("dashboard")}>
+          <div className="brand-icon-box">
+            <span>⚡</span>
+          </div>
+          <div>
+            <h1 className="brand-title">ONE DELHI</h1>
+            <span className="brand-subtitle">CYBERNETIC TRANSIT PORTAL</span>
           </div>
         </div>
 
-        <nav className="nav-links">
+        {/* Interconnected Module Navigation Tabs */}
+        <nav className="nav-tabs-group">
           <button 
-            className={`nav-btn ${activeTab === "dashboard" ? "active" : ""}`}
+            className={`tab-link ${activeTab === "dashboard" ? "active" : ""}`}
             onClick={() => setActiveTab("dashboard")}
           >
-            <Sparkles size={16} /> Dashboard
+            <Sparkles size={16} /> Overview
           </button>
           <button 
-            className={`nav-btn ${activeTab === "routes" ? "active" : ""}`}
+            className={`tab-link ${activeTab === "routes" ? "active" : ""}`}
             onClick={() => setActiveTab("routes")}
           >
             <Route size={16} /> Routes
           </button>
           <button 
-            className={`nav-btn ${activeTab === "planner" ? "active" : ""}`}
+            className={`tab-link ${activeTab === "planner" ? "active" : ""}`}
             onClick={() => setActiveTab("planner")}
           >
-            <Navigation size={16} /> Planner
+            <Navigation size={16} /> Trip Planner
           </button>
           <button 
-            className={`nav-btn ${activeTab === "tracking" ? "active" : ""}`}
+            className={`tab-link ${activeTab === "tracking" ? "active" : ""}`}
             onClick={() => setActiveTab("tracking")}
           >
-            <Radio size={16} /> Live Tracking
+            <Radio size={16} /> Live GPS
           </button>
           <button 
-            className={`nav-btn ${activeTab === "nearby" ? "active" : ""}`}
+            className={`tab-link ${activeTab === "nearby" ? "active" : ""}`}
             onClick={() => setActiveTab("nearby")}
           >
-            <Compass size={16} /> Nearby Stops
+            <Compass size={16} /> Nearby Radar
           </button>
           <button 
-            className={`nav-btn ${activeTab === "tickets" ? "active" : ""}`}
+            className={`tab-link ${activeTab === "tickets" ? "active" : ""}`}
             onClick={() => setActiveTab("tickets")}
           >
-            <Ticket size={16} /> My Tickets
+            <Ticket size={16} /> E-Pass Wallet
           </button>
           <button 
-            className={`nav-btn ${activeTab === "map" ? "active" : ""}`}
+            className={`tab-link ${activeTab === "map" ? "active" : ""}`}
             onClick={() => setActiveTab("map")}
           >
-            <Map size={16} /> Map
+            <Map size={16} /> Transit Map
           </button>
         </nav>
 
-        <div className="nav-user-section">
+        {/* User Account Controls */}
+        <div className="user-section">
           {currentUser ? (
-            <div className="user-profile-badge">
-              <div className="avatar-circle">
+            <div className="user-account-badge">
+              <div className="user-avatar">
                 <User size={16} />
               </div>
-              <div className="user-info-text">
-                <span className="user-name">{userProfile?.name || currentUser.email}</span>
-                <span className="user-status-dot"></span>
+              <div className="user-details">
+                <span className="user-name-text">{userProfile?.name || currentUser.email}</span>
+                <span className="user-role-text">VERIFIED COMMUTER</span>
               </div>
               <button className="logout-btn" onClick={logout} title="Log out">
                 <LogOut size={16} />
@@ -97,7 +121,7 @@ export const Navbar = ({ activeTab, setActiveTab }) => {
                 <LogIn size={16} /> Log In
               </button>
               <button className="nav-signup-btn" onClick={openSignup}>
-                Sign Up
+                Create Pass
               </button>
             </div>
           )}
